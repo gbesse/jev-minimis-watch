@@ -23,6 +23,10 @@ export function deMinimisCase(input) {
 
 export async function assessDeMinimisRisk(input, provider) {
   const record = deMinimisCase(input);
+  if (record.newAidEur !== undefined &&
+      (typeof record.newAidEur !== "number" || !Number.isFinite(record.newAidEur) || record.newAidEur < 0)) {
+    throw new TypeError("Montant d’aide invalide / Invalid aid amount / Importe de ayuda no válido");
+  }
   if (record.newAidEur === 0) return { decision: "no_effect", label: DECISIONS["no_effect"], probability: 1, review: false, deterministic: true };
   const response = await provider.decide({
     state: record,
